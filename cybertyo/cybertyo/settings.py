@@ -25,6 +25,7 @@ SECRET_KEY = 'django-insecure-4cj**q9kt#xi)6=zfo$j#k!7%@7@$fp@yg6x#a5jfcqf##tj70
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+SESSION_COOKIE_HTTPONLY = False ###VOIDAAN VARASTAA SESSION_COOKIESSEJA!!!!
 ALLOWED_HOSTS = []
 
 

@@ -4,7 +4,13 @@ from django.contrib import admin
 from django.db import models
 from django.utils import timezone
 
-# Create your models here.
+from django.contrib.auth.models import User
+
+
+class Account(models.Model):
+	owner = models.ForeignKey(User, on_delete=models.CASCADE)
+	iban = models.TextField()    #no need?
+
 
 class Question(models.Model):
     question_text = models.CharField(max_length=200)
