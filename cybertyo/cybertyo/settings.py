@@ -28,7 +28,9 @@ DEBUG = True
 SESSION_COOKIE_HTTPONLY = False ###VOIDAAN VARASTAA SESSION_COOKIESSEJA!!!!
 ALLOWED_HOSTS = []
 
-
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = "polls:index"
+LOGOUT_REDIRECT_URL = "polls:index"
 # Application definition
 
 INSTALLED_APPS = [
