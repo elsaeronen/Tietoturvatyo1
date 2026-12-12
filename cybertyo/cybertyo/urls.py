@@ -17,9 +17,13 @@ Including another URLconf
 from django.contrib import admin, auth
 from django.urls import path, include
 from django.contrib.auth.views import LoginView, LogoutView
+from django.views.generic import RedirectView
+from . import views
 
 urlpatterns = [
+    path("", RedirectView.as_view(url="/polls/")),
     path('login/', LoginView.as_view(template_name='polls/login.html')),
+    path("register/", views.signup, name="signup"),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('polls/', include('polls.urls')),
     path('admin/', admin.site.urls),
