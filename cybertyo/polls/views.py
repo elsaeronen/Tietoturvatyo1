@@ -10,7 +10,6 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Choice, Question
 
 
-
 class IndexView(LoginRequiredMixin, generic.ListView):
     template_name = "polls/index.html"
     context_object_name = "latest_question_list"
