@@ -33,17 +33,19 @@ LOGIN_REDIRECT_URL = "polls:index"
 LOGOUT_REDIRECT_URL = "polls:index"
 # Application definition
 
-LOGGING = {
-    "version": 1,
-    "disable_existing_loggers": False,
-    "handlers": {
-        "security_file": {"class": "logging.FileHandler", "filename": BASE_DIR / "security.log"},
-        "console": {"class": "logging.StreamHandler"},
-    },
-    "loggers": {
-        "security": {"handlers": ["security_file", "console"], "level": "INFO"},
-    },
-}
+#Fix for flaw 3:
+#LOGGING = {
+ #   "version": 1,
+ #   "disable_existing_loggers": False,
+ #   "handlers": {
+ #       "security_file": {"class": "logging.FileHandler", "filename": BASE_DIR / "security.log"},
+ #       "console": {"class": "logging.StreamHandler"},
+ #   },
+ #   "loggers": {
+ #       "security": {"handlers": ["security_file", "console"], "level": "INFO"},
+ #   },
+ #}
+
 
 INSTALLED_APPS = [
     'polls.apps.PollsConfig',
@@ -99,20 +101,22 @@ DATABASES = {
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
-]
+
+# The fix for flaw 2:
+#AUTH_PASSWORD_VALIDATORS = [
+#    {
+#        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+#    },
+#    {
+#        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+#    },
+#   {
+#        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+#    },
+#    {
+#        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+#    },
+#]
 
 
 # Internationalization

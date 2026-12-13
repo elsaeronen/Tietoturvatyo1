@@ -4,13 +4,14 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views import generic
 from django.utils import timezone
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db import connection
+#flaw 1 fix: from django.contrib.auth.decorators import login_required
+#falw 1 fix: from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .models import Choice, Question
 
 
-class IndexView(LoginRequiredMixin, generic.ListView):
+class IndexView(generic.ListView): #fix for problem 1: (LoginRequiredMixin, generic.ListView):
     template_name = "polls/index.html"
     context_object_name = "latest_question_list"
 
@@ -23,8 +24,27 @@ class IndexView(LoginRequiredMixin, generic.ListView):
             :5
         ]
 
+    def search_question(self, request):
+        query = request.GET.get("q")
+        if query:
+            with connection.cursor() as cursor:
+                    sql = f"SELECT * FROM polls_question WHERE question_text LIKE '%{query}%'"
+                    cursor.execute(sql)
+                    results = cursor.fetchall()
+            return render(
+                request,
+                "polls/search_results.html",
+                {"results": results, "query": query},
+            )
+        else:
+            return render(
+                request,
+                "polls/search_results.html",
+                {"results": [], "query": query},
+            )
 
-class DetailView(LoginRequiredMixin, generic.DetailView):
+
+class DetailView(generic.DetailView): #fix for problem 1: (LoginRequiredMixin, generic.DetailView):
     model = Question
     template_name = "polls/detail.html"
 
@@ -36,12 +56,12 @@ class DetailView(LoginRequiredMixin, generic.DetailView):
 
 
 
-class ResultsView(LoginRequiredMixin, generic.DetailView):
+class ResultsView(generic.DetailView): #fix for problem 1: (LoginRequiredMixin, generic.DetailView):
     model = Question
     template_name = "polls/results.html"
 
 
-@login_required
+# flaw 1 fix: @login_required
 def vote(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
     try:
