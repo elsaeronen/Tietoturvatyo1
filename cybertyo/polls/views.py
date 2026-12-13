@@ -16,32 +16,16 @@ class IndexView(generic.ListView): #fix for problem 1: (LoginRequiredMixin, gene
     context_object_name = "latest_question_list"
 
     def get_queryset(self):
-        """
-        Return the last five published questions (not including those set to be
-        published in the future).
-        """
-        return Question.objects.filter(pub_date__lte=timezone.now()).order_by("-pub_date")[
-            :5
-        ]
-
-    def search_question(self, request):
-        query = request.GET.get("q")
+        query = self.request.GET.get("q")
         if query:
             with connection.cursor() as cursor:
-                    sql = f"SELECT * FROM polls_question WHERE question_text LIKE '%{query}%'"
-                    cursor.execute(sql)
+                    sql = f"SELECT * FROM polls_question WHERE question_text LIKE '%{query}%'" #flaw 4 fix: sql = "SELECT * FROM polls_question WHERE question_text LIKE %s"
+                    cursor.execute(sql) #flaw 4 fix: cursor.execute(sql, [f"%{query}%"])
                     results = cursor.fetchall()
-            return render(
-                request,
-                "polls/search_results.html",
-                {"results": results, "query": query},
-            )
-        else:
-            return render(
-                request,
-                "polls/search_results.html",
-                {"results": [], "query": query},
-            )
+            return Question.objects.filter(id__in=[row[0] for row in results]).order_by("-pub_date")[:5]
+
+        return Question.objects.filter(pub_date__lte=timezone.now()).order_by("-pub_date")[:5]
+
 
 
 class DetailView(generic.DetailView): #fix for problem 1: (LoginRequiredMixin, generic.DetailView):
