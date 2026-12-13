@@ -23,10 +23,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-4cj**q9kt#xi)6=zfo$j#k!7%@7@$fp@yg6x#a5jfcqf##tj70'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = True #fix flaw 5: DEBUG = False
+ALLOWED_HOSTS = [] # fix flaw 5: ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
-SESSION_COOKIE_HTTPONLY = False ###VOIDAAN VARASTAA SESSION_COOKITA!!!!
-ALLOWED_HOSTS = []
+
 
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = "polls:index"

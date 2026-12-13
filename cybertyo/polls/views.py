@@ -16,16 +16,7 @@ class IndexView(generic.ListView): #fix for problem 1: (LoginRequiredMixin, gene
     context_object_name = "latest_question_list"
 
     def get_queryset(self):
-        query = self.request.GET.get("q")
-        if query:
-            with connection.cursor() as cursor:
-                    sql = f"SELECT * FROM polls_question WHERE question_text LIKE '%{query}%'" #flaw 4 fix: sql = "SELECT * FROM polls_question WHERE question_text LIKE %s"
-                    cursor.execute(sql) #flaw 4 fix: cursor.execute(sql, [f"%{query}%"])
-                    results = cursor.fetchall()
-            return Question.objects.filter(id__in=[row[0] for row in results]).order_by("-pub_date")[:5]
-
         return Question.objects.filter(pub_date__lte=timezone.now()).order_by("-pub_date")[:5]
-
 
 
 class DetailView(generic.DetailView): #fix for problem 1: (LoginRequiredMixin, generic.DetailView):
@@ -68,4 +59,16 @@ def vote(request, question_id):
         # user hits the Back button.
         return HttpResponseRedirect(reverse("polls:results", args=(question.id,)))
 
+def search(request):
+        query = request.GET.get("q")
+        columns = []
+        rows = []
+        if query:
+            with connection.cursor() as cursor:
+                    sql = f"SELECT * FROM polls_question WHERE question_text LIKE '%{query}%'" #flaw 4 fix: sql = "SELECT * FROM polls_question WHERE question_text LIKE %s"
+                    cursor.execute(sql) #flaw 4 fix: cursor.execute(sql, [f"%{query}%"])
+                    columns = [col[0] for col in cursor.description]
+                    rows = cursor.fetchall()
+        return render(request, "polls/search.html", {"columns": columns, "rows": rows, "query": query})
+            
 

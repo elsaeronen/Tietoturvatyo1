@@ -8,12 +8,6 @@
   </head>
   
   <body>
-
-    <form action="{% url 'polls:index' %}" method="get">
-      <input type="text" name="q" placeholder="Search questions..." value ="{{ request.GET.q }}">
-      <button type="submit">Search</button>
-    </form>
-
     <h1>Polls</h1>
 
     {% if latest_question_list %}
